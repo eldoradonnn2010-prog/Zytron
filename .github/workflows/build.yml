@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: unzip -o Zytron-fixed.zip
+      - run: sed -i 's/minSdk = 23/minSdk = 24/' ZytronShizukuHelper/app/build.gradle.kts
       - run: gradle assembleDebug
         working-directory: ZytronShizukuHelper
       - uses: actions/upload-artifact@v4
